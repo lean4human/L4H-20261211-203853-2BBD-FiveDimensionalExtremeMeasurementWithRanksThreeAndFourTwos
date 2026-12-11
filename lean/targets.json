@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203853-2BBD-FiveDimensionalExtremeMeasurementWithRanksThreeAndFourTwos",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an extreme positive operator-valued measure (POVM) with finitely many outcomes on $\\mathbb C^5$ whose rank vector is $(3,2_4)_5$? Exactly one effect must have rank $3$, exactly four must have rank $2$, and every other effect must have rank at most $1$.",
+          "title": "Extreme measurements in dimension five with one rank-three and four rank-two effects",
+          "value": "The question determines whether the remaining rank vector in the authors’ classification of five-dimensional extreme measurements is realized. A positive answer would give an extreme measurement whose rank vector has no square packing of the kind studied in the paper."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb C^5$ 上，是否存在秩向量为 $(3,2_4)_5$ 的有限结果极端正算子值测量（POVM）？其中恰有一个效应算子的秩为 $3$，恰有四个效应算子的秩为 $2$，其余效应算子的秩均至多为 $1$。",
+          "title": "五维空间中有一个秩三效应和四个秩二效应的极端测量",
+          "value": "这个问题判定作者对五维极端测量分类中剩余的秩向量能否实现。若答案为肯定，就得到一个秩向量无法按论文所述方式装箱的极端测量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Erkka Haapasalo",
+          "Juha-Pekka Pellonpää"
+        ],
+        "locator": "Section Four on page six, the final sentence of the paragraph on dimension five.",
+        "path": "README.md",
+        "prior_credit": "Haapasalo and Pellonpää identify this as the remaining open case in dimension five. They report numerical evidence for existence and credit Miguel Navascués for providing it.",
+        "revision": "70aea889af6adbd9a875a3084d5f6cbffea61d65",
+        "sha256": "4bfba561dfc702806cf823b3e89942fa0c8f6ecaa265da0cf709dbc3d409f5d3"
+      },
+      "state": "preparing",
+      "target_digest": "7d78f95b2015d32735775ec15b638aae95ef8ae5026e9d938f7d4e686f9015ca"
+    }
+  }
 }
