@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an extreme positive operator-valued measure (POVM) with finitely many outcomes on $\\mathbb C^5$ whose rank vector is $(3,2_4)_5$?",
+      "id": "existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (M : Fin n → Matrix (Fin 5) (Fin 5) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite POVM with $N$ outcomes is a family $M=(M_j)_{j=1}^N$ of positive semidefinite complex $5\\times5$ matrices with $\\sum_{j=1}^N M_j=I_5$.",
+      "id": "povm",
+      "lean_fragment": "let isPOVM (X : Fin n → Matrix (Fin 5) (Fin 5) ℂ) : Prop :=\n      (∀ j, (X j).PosSemidef) ∧ (∑ j, X j) = 1\n    isPOVM M ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is extreme if for every pair of POVMs $A$ and $B$ on the same space with the same outcomes, the identities\n$$\nM_j=\\tfrac12(A_j+B_j)\\qquad(1\\le j\\le N)\n$$\nimply $A=B=M$.",
+      "id": "extremality",
+      "lean_fragment": "(∀ A B : Fin n → Matrix (Fin 5) (Fin 5) ℂ,\n        isPOVM A → isPOVM B →\n        (∀ j, M j = (1 / 2 : ℂ) • (A j + B j)) →\n        A = M ∧ B = M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly one effect must have rank $3$, exactly four must have rank $2$, and every other effect must have rank at most $1$.",
+      "id": "ranks",
+      "lean_fragment": "(Finset.univ.val.map (fun j => (M j).rank)).filter (fun r => 2 ≤ r) =\n        ({3, 2, 2, 2, 2} : Multiset ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-70aea889af6adbd9a875a3084d5f6cbffea61d65",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses finite five-dimensional existence using positivity, normalization, midpoint extremality, and exactly one effect of rank three and four effects of rank two.",
+      "credit": "Erkka Haapasalo and Juha-Pekka Pellonpää proposed the open case in the first preprint. They credit Miguel Navascués with numerical evidence for existence.",
+      "motivation": "This question asks whether the remaining rank vector in the five-dimensional classification occurs. A positive answer would give an extreme measurement whose rank squares admit neither packing studied in the paper.",
+      "statement": "Does there exist an extreme positive operator-valued measure (POVM) with finitely many outcomes on $\\mathbb C^5$ whose rank vector is $(3,2_4)_5$? Exactly one effect must have rank $3$, exactly four must have rank $2$, and every other effect must have rank at most $1$.",
+      "title": "Extreme measurements in dimension five with one rank-three and four rank-two effects"
+    },
+    "zh": {
+      "contribution": "Lean 命题用半正定性、归一化及中点极端性，表达五维复空间上存在恰有一个秩三效应和四个秩二效应的有限测量。",
+      "credit": "Erkka Haapasalo 与 Juha-Pekka Pellonpää 在首版预印本中提出此开放情形，并将支持存在性的数值证据归功于 Miguel Navascués。",
+      "motivation": "这个问题判定作者在五维极端测量分类中剩余的秩向量能否实现。若存在，该秩向量对应的方块无法按论文研究的任一种方式装箱。",
+      "statement": "在 $\\mathbb C^5$ 上，是否存在秩向量为 $(3,2_4)_5$ 的有限结果极端正算子值测量（POVM）？其中恰有一个效应算子的秩为 $3$，恰有四个效应算子的秩为 $2$，其余效应算子的秩均至多为 $1$。",
+      "title": "五维空间中有一个秩三效应和四个秩二效应的极端测量"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203853-2BBD-FiveDimensionalExtremeMeasurementWithRanksThreeAndFourTwos",
+  "review_scope": {
+    "boundary_cases": "The rank multiplicities require at least five outcomes. Zero labels preserve the midpoint property and the squared-rank bound excludes additional rank-one effects from any extreme witness.",
+    "correspondence": {
+      "conclusion": "Existence of one extreme POVM is asserted with one rank-three effect, four rank-two effects, and only lower ranks elsewhere.",
+      "correspondence": "The fixed orthonormal basis gives a matrix representation. Indexing outcomes by a finite ordinal preserves sums, effectwise equalities, and the multiset of ranks.",
+      "definitions": "Section Two defines finite POVMs and midpoint extremality. Section Three gives the rank vector convention before Theorem Two.",
+      "hypotheses": "The candidate has finite outcomes on a five-dimensional complex Hilbert space. Every effect is positive semidefinite and the sum is identity. Both midpoint comparison families are POVMs on the same outcome set.",
+      "reviewer": "site-review-1RRu0LX37brNzEJAdKQZGmvm_IXiqgLqXlHLzxj0DMQ",
+      "scope": "The five-dimensional paragraph supplies the source obligation. The six-dimensional and seven-dimensional paragraphs describe independent cases. Packing and numerical observations supply context.",
+      "source_statement": "The last sentence in the dimension-five paragraph on page six isolates the existence case for one rank-three and four rank-two effects."
+    },
+    "dependencies": "The Lean formulation uses Mathlib for finite indexing, complex matrices, positive semidefiniteness, rank, and multisets. The packing theorem and numerical report give source context.",
+    "domains": "The witness consists of a natural outcome count and matrices on complex five-space indexed by that finite ordinal. The comparison POVMs use exactly those indices.",
+    "nonvacuity": "The witness compared with itself satisfies the midpoint premise for both comparison families. Existence of a normalized witness with the specified ranks still requires proof.",
+    "preparer": "site-publication-70aea889af6adbd9a875a3084d5f6cbffea61d65",
+    "reviewer": "site-review-1RRu0LX37brNzEJAdKQZGmvm_IXiqgLqXlHLzxj0DMQ",
+    "source_sha256": "4bfba561dfc702806cf823b3e89942fa0c8f6ecaa265da0cf709dbc3d409f5d3",
+    "target_digest": "7d78f95b2015d32735775ec15b638aae95ef8ae5026e9d938f7d4e686f9015ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Erkka Haapasalo",
+      "Juha-Pekka Pellonpää"
+    ],
+    "locator": "Section Four on page six, the final sentence of the paragraph on dimension five.",
+    "path": "README.md",
+    "prior_credit": "Haapasalo and Pellonpää identify this as the remaining open case in dimension five. They report numerical evidence for existence and credit Miguel Navascués for providing it.",
+    "revision": "70aea889af6adbd9a875a3084d5f6cbffea61d65",
+    "sha256": "4bfba561dfc702806cf823b3e89942fa0c8f6ecaa265da0cf709dbc3d409f5d3"
+  },
+  "source_digest": "4bfba561dfc702806cf823b3e89942fa0c8f6ecaa265da0cf709dbc3d409f5d3",
+  "sources": {
+    "README.md": {
+      "sha256": "4bfba561dfc702806cf823b3e89942fa0c8f6ecaa265da0cf709dbc3d409f5d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (M : Fin n → Matrix (Fin 5) (Fin 5) ℂ),\n    let isPOVM (X : Fin n → Matrix (Fin 5) (Fin 5) ℂ) : Prop :=\n      (∀ j, (X j).PosSemidef) ∧ (∑ j, X j) = 1\n    isPOVM M ∧\n      (∀ A B : Fin n → Matrix (Fin 5) (Fin 5) ℂ,\n        isPOVM A → isPOVM B →\n        (∀ j, M j = (1 / 2 : ℂ) • (A j + B j)) →\n        A = M ∧ B = M) ∧\n      (Finset.univ.val.map (fun j => (M j).rank)).filter (fun r => 2 ≤ r) =\n        ({3, 2, 2, 2, 2} : Multiset ℕ)\n",
+    "state": "preparing",
+    "target_digest": "7d78f95b2015d32735775ec15b638aae95ef8ae5026e9d938f7d4e686f9015ca"
+  },
+  "target_id": "proposition"
+}
