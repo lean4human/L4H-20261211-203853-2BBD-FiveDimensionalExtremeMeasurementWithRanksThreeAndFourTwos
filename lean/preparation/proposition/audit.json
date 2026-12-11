@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty outcome set cannot satisfy the identity sum in dimension five or the required nonempty rank multiset.",
+      "clause": "existence",
+      "conclusion": "A witness satisfying all the conjuncts answers the source question affirmatively. Its negation would rule out all witnesses.",
+      "definitions": "The fixed orthonormal basis identifies operators on the five-dimensional complex Hilbert space with square complex matrices of size five.",
+      "dependencies": "The formulation uses Mathlib natural numbers, finite index types, complex numbers, and matrices.",
+      "hypotheses": "The complex space and finite indexing are fixed for the witness. The subsequent conjuncts impose positivity, normalization, extremality, and ranks.",
+      "nonvacuity": "The exact rank multiset forces at least five distinct outcome indices, and each of the same witness matrices is subject to the POVM test.",
+      "quantifiers": "The existential quantifiers choose a finite outcome count and a single family of matrices on that outcome set.",
+      "scope_and_credit": "Erkka Haapasalo and Juha-Pekka Pellonpää isolate this existence case in the last sentence of the dimension-five paragraph on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect is positive semidefinite and contributes zero to the sum. An empty sum is zero, distinct from identity in dimension five.",
+      "clause": "povm",
+      "conclusion": "The local predicate is imposed on the witness so that the family tested for extremality and ranks is a normalized POVM.",
+      "definitions": "Matrix positive semidefiniteness expresses a positive operator in the fixed orthonormal basis. The matrix numeral one denotes identity.",
+      "dependencies": "The clause uses Mathlib positivity, finite matrix sums, and the matrix identity over the complex numbers.",
+      "hypotheses": "Every effect is a five by five complex positive semidefinite matrix and the sum of all effects equals identity.",
+      "nonvacuity": "Positivity and normalization jointly constrain the witness and the same two constraints apply to the comparison families.",
+      "quantifiers": "Positivity is required for each effect and the normalization sum ranges over every index of the chosen finite outcome set.",
+      "scope_and_credit": "The opening paragraph of Section Two on page two defines finite POVMs as positive operator tuples summing to identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero witness effect, two positive semidefinite matrices with zero midpoint must both be zero. Deleting or appending zero labels preserves the midpoint test.",
+      "clause": "extremality",
+      "conclusion": "The two function equalities assert that each full comparison family equals the witness, which is the source equality of all three families.",
+      "definitions": "The midpoint test expresses extremality in the convex set of POVMs with a fixed Hilbert space and fixed labeled outcomes.",
+      "dependencies": "The clause uses the local POVM predicate, scalar multiplication by one half on complex matrices, and equality of functions.",
+      "hypotheses": "Both comparison families are normalized POVMs and their effectwise average with coefficient one half equals the witness.",
+      "nonvacuity": "Taking both comparison families equal to the witness satisfies the midpoint premise. The implication requires that this pair be unique.",
+      "quantifiers": "Both comparison families are universally quantified over the same domain as the witness. The midpoint equation must hold at every outcome.",
+      "scope_and_credit": "The midpoint definition appears in Section Two after Equation Two dot One on page two. The spectral criterion is an equivalent test in that section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The specified ranks have squared sum twenty-five. The necessary squared-rank bound on page three then forces every other effect of an extreme witness to be zero.",
+      "clause": "ranks",
+      "conclusion": "Exactly one effect has rank three, exactly four have rank two, and every other effect has rank zero or one.",
+      "definitions": "The paper groups repeated ranks and omits rank-one effects. Keeping the ranks at least two implements that convention after deletion of any zero effects.",
+      "dependencies": "The clause uses Mathlib finite enumeration, matrix rank, multiset filtering, and multiset equality. The squared-rank bound explains the boundary case.",
+      "hypotheses": "The ranks belong to the same finite five-dimensional family required to satisfy the POVM and midpoint conditions.",
+      "nonvacuity": "The multiset contains five entries and forces five distinct outcomes, including a different outcome for each of the four rank-two entries.",
+      "quantifiers": "Each index contributes exactly one rank before filtering. Equality of multisets fixes both the rank values and their multiplicities.",
+      "scope_and_credit": "Section Three on page four gives the rank convention and Section Four on page six supplies the rank combination. Miguel Navascués is credited for numerical evidence on pages ten and eleven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2835d1a08c40ef189dc4630883ba4fc90122a57e7a5e54311e2dc6d29ffb9346",
+  "repository": "lean4human/L4H-20261211-203853-2BBD-FiveDimensionalExtremeMeasurementWithRanksThreeAndFourTwos",
+  "reviewer_operation": "site-review-1RRu0LX37brNzEJAdKQZGmvm_IXiqgLqXlHLzxj0DMQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension-five paragraph asks whether its specified rank vector occurs. The four clauses cover the existential witness and its ambient space, the positivity and identity sum, the complete midpoint implication, and the exact rank multiplicities. Sections Two and Three provide the definitions. Positive midpoint decomposition makes zero outcomes immaterial. The packing obstruction and the numerical report supply context for the question.",
+  "source_digest": "4bfba561dfc702806cf823b3e89942fa0c8f6ecaa265da0cf709dbc3d409f5d3",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个问题判定作者对五维极端测量分类中剩余的秩向量能否实现。若答案为肯定，就得到一个秩向量无法按论文所述方式装箱的极端测量。"
         }
       },
+      "review": {
+        "boundary_cases": "The rank multiplicities require at least five outcomes. Zero labels preserve the midpoint property and the squared-rank bound excludes additional rank-one effects from any extreme witness.",
+        "correspondence": {
+          "conclusion": "Existence of one extreme POVM is asserted with one rank-three effect, four rank-two effects, and only lower ranks elsewhere.",
+          "correspondence": "The fixed orthonormal basis gives a matrix representation. Indexing outcomes by a finite ordinal preserves sums, effectwise equalities, and the multiset of ranks.",
+          "definitions": "Section Two defines finite POVMs and midpoint extremality. Section Three gives the rank vector convention before Theorem Two.",
+          "hypotheses": "The candidate has finite outcomes on a five-dimensional complex Hilbert space. Every effect is positive semidefinite and the sum is identity. Both midpoint comparison families are POVMs on the same outcome set.",
+          "reviewer": "site-review-1RRu0LX37brNzEJAdKQZGmvm_IXiqgLqXlHLzxj0DMQ",
+          "scope": "The five-dimensional paragraph supplies the source obligation. The six-dimensional and seven-dimensional paragraphs describe independent cases. Packing and numerical observations supply context.",
+          "source_statement": "The last sentence in the dimension-five paragraph on page six isolates the existence case for one rank-three and four rank-two effects."
+        },
+        "dependencies": "The Lean formulation uses Mathlib for finite indexing, complex matrices, positive semidefiniteness, rank, and multisets. The packing theorem and numerical report give source context.",
+        "domains": "The witness consists of a natural outcome count and matrices on complex five-space indexed by that finite ordinal. The comparison POVMs use exactly those indices.",
+        "evidence": {
+          "audit_sha256": "8857275ff7d1618a768a74adeaf073d337b3d0267ecdb257b877a2daabd5e02c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2835d1a08c40ef189dc4630883ba4fc90122a57e7a5e54311e2dc6d29ffb9346"
+        },
+        "nonvacuity": "The witness compared with itself satisfies the midpoint premise for both comparison families. Existence of a normalized witness with the specified ranks still requires proof.",
+        "preparer": "site-publication-70aea889af6adbd9a875a3084d5f6cbffea61d65",
+        "reviewer": "site-review-1RRu0LX37brNzEJAdKQZGmvm_IXiqgLqXlHLzxj0DMQ",
+        "source_sha256": "4bfba561dfc702806cf823b3e89942fa0c8f6ecaa265da0cf709dbc3d409f5d3",
+        "target_digest": "7d78f95b2015d32735775ec15b638aae95ef8ae5026e9d938f7d4e686f9015ca"
+      },
       "source": {
         "authors": [
           "Erkka Haapasalo",
@@ -35,7 +59,7 @@
         "revision": "70aea889af6adbd9a875a3084d5f6cbffea61d65",
         "sha256": "4bfba561dfc702806cf823b3e89942fa0c8f6ecaa265da0cf709dbc3d409f5d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d78f95b2015d32735775ec15b638aae95ef8ae5026e9d938f7d4e686f9015ca"
     }
   }
