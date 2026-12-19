@@ -613,7 +613,7 @@ private lemma mat5Coord_eq_AMat
   rw [mat5Coord_eq_AMat_mk]
   rfl
 
-theorem wishpool_target_solution : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   letI := Complex.partialOrder
   letI : IsOrderedAddMonoid ℂ := RCLike.toIsOrderedAddMonoid
   letI : StarOrderedRing ℂ := RCLike.toStarOrderedRing
